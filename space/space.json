@@ -1,0 +1,8 @@
+{
+  "description": "A Chinese chess (xiangqi) game with animated character pieces on a grass board, played against an AI opponent or a second player on the same device.",
+  "entry": "client/dist/index.html",
+  "name": "象棋",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "xiang-qi"
+}

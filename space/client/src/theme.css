@@ -1,0 +1,179 @@
+/* Web-font slot: uncomment the line below and put your font there. A web-font
+   @import must come before the Tailwind import — an @import placed after any
+   other rule is a build error, and it is reported against a line number in the
+   expanded Tailwind output, far past the end of this file, so the message
+   cannot point you at the mistake. */
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #8a552c;
+  --surface: #6e421f;
+  --text: #ffe9b8;
+  --dim: #e8cfa0;
+  --border: #4a2c14;
+  --accent: #b3312c;
+  --on-accent: #ffffff;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #6e421f;
+    --surface: #59351a;
+    --text: #ffe9b8;
+    --dim: #e8cfa0;
+    --border: #3a2110;
+    --accent: #e06a55;
+    --on-accent: #042f2e;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+/* WIN overlay: pixel-style pop-in synced to the clear jingle (~3s),
+   then rests in the center until dismissed. */
+@keyframes win-pop {
+  0% { transform: scale(0) rotate(-7deg); opacity: 0; }
+  14% { transform: scale(1.22) rotate(2deg); opacity: 1; }
+  24% { transform: scale(0.93) rotate(-1deg); }
+  34% { transform: scale(1.07) rotate(0deg); }
+  44% { transform: scale(0.98); }
+  54% { transform: scale(1.03); }
+  66% { transform: scale(1); }
+  82% { transform: scale(1.035); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.win-pop {
+  animation: win-pop 3s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+@keyframes win-particle {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 56px))
+      rotate(var(--rot)) scale(0.7);
+    opacity: 0;
+  }
+}
+.win-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  animation: win-particle 1.6s ease-out both;
+}
+.win-star {
+  width: 15px;
+  height: 15px;
+  clip-path: polygon(
+    50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%,
+    50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win-pop, .win-particle {
+    animation-duration: 0.01s;
+  }
+}
+
+/* Wood pixel-art chrome: the realistic grain itself is generated once
+   on a low-res canvas (client/src/wood.ts) and set inline, upscaled
+   pixelated. This class only carries the fallback colour and frame. */
+.wood-bg {
+  background-color: #6e421f;
+  /* No inset frame: its vertical edges read as dark lines against the
+     surrounding wood. The grain runs seamless across the column. */
+}
+.wood-title {
+  color: #ffe9b8;
+  text-shadow: 2px 2px 0 #4a2c14;
+}
+.wood-plaque {
+  background:
+    repeating-linear-gradient(180deg, rgba(20,10,4,0.22) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(255,233,184,0.07) 2px 3px, transparent 3px 7px),
+    rgba(58, 33, 16, 0.62);
+  border: 3px solid #4a2c14;
+  box-shadow: inset 0 2px 0 rgba(255,233,184,0.18), inset 0 -3px 0 rgba(0,0,0,0.35);
+  color: #ffe9b8;
+}
+/* Wooden pixel buttons: fine horizontal grain lines (dark + lit) over a
+   wood gradient, 3px dark-brown edge, inner top highlight / bottom
+   shade, hard drop shadow; press sinks 3px. */
+.px-btn {
+  border: 3px solid #4a2c14;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(180deg, rgba(58,33,16,0.28) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(255,233,184,0.16) 2px 3px, transparent 3px 8px),
+    repeating-linear-gradient(90deg, rgba(255,233,184,0.05) 0 2px, transparent 2px 18px),
+    linear-gradient(180deg, #b57a42 0 34%, #9a6236 34% 68%, #7d4c26 68% 100%);
+  color: #ffe9b8;
+  text-shadow: 1px 1px 0 #4a2c14;
+  box-shadow: inset 0 2px 0 rgba(255,233,184,0.45), inset 0 -4px 0 rgba(58,33,16,0.55),
+    0 3px 0 #3a2110;
+  image-rendering: pixelated;
+}
+.px-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 0 rgba(255,233,184,0.35), inset 0 -2px 0 rgba(58,33,16,0.55),
+    0 0 0 #3a2110;
+}
+/* Selected / switched-on: gold gradient with the same fine grain,
+   dark-brown text. */
+.px-btn-on {
+  background:
+    repeating-linear-gradient(180deg, rgba(122,74,10,0.30) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(255,255,255,0.28) 2px 3px, transparent 3px 8px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 2px, transparent 2px 18px),
+    linear-gradient(180deg, #ffd968 0 34%, #f0b93c 34% 68%, #d99a26 68% 100%);
+  color: #4a2c14;
+  text-shadow: none;
+}
+.px-btn:disabled { opacity: 0.45; }
+.board-frame {
+  border: 4px solid #4a2c14;
+  box-shadow: 0 4px 0 rgba(58,33,16,0.8), inset 0 0 0 2px rgba(255,233,184,0.25);
+}
+/* Whole page is wood, not just the game column: the generated grain
+   tile is set on the body at runtime (App.tsx) so wide screens show
+   grain edge to edge; this is only the pre-generation fallback. */
+html, body, [data-generated-space-root], .hatch-space-root[data-hatch-space-root] {
+  background-color: #6e421f;
+}
